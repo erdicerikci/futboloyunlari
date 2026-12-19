@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futbol Arenası</title>
+  <meta name="description" content="Who Am I, Grid, Bütçe Avcısı, Bağlantı Zinciri, Hızlı Kimlik Avı, Hangisi Değerli ve 3-2-1 düelloları tek yerde.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+  <link rel="stylesheet" href="css/futbol.css">
+  <link rel="stylesheet" href="css/ucikibir.css">
+</head>
+<body>
+<div class="overlay"></div>
+<div id="futbol-kok">
+
+  
+
+  <div class="container">
+    
+    <div class="user-bar">
+      <button class="arena-marka" onclick="goHome()" title="Ana menü">⚽ <span>FUTBOL ARENASI</span></button>
+      <button id="btn-sound-toggle" class="btn-auth-nav btn-sound-toggle" onclick="toggleSound()">🔊 Ses Açık</button>
+      <div id="logged-user-box" style="display:none;" class="user-badge">
+        👤 <span id="user-display-name">...</span>
+      </div>
+      <div id="guest-user-box" class="user-badge guest-badge">
+        👤 Misafir (skor kaydedilmez)
+      </div>
+      <button id="btn-login-open" class="btn-auth-nav" onclick="openAuthModal('login')">🔑 Giriş Yap</button>
+      <button id="btn-register-open" class="btn-auth-nav" onclick="openAuthModal('register')">📝 Kayıt Ol</button>
+      <button id="btn-logout" class="btn-auth-nav btn-logout" style="display:none;" onclick="logout()">Çıkış</button>
+    </div>
+
+    <!-- ANA MENÜ (9 oyun, 3 grup) -->
+    <div id="landing-menu">
+      <h1>FUTBOL ARENASI</h1>
+      <p>Bir oyun seç ve sahaya çık. Giriş yaparsan skorların liderlik tablosuna yazılır.</p>
+
+      <section class="menu-grup">
+        <h3 class="menu-grup-baslik">⚽ Kimlik Oyunları <small>Futbolcuyu tanı</small></h3>
+        <div class="game-cards-grid">
+          <button type="button" class="game-card" onclick="openGame('whoami')">
+            <div class="game-card-icon">🕵️</div>
+            <h2>WHO AM I?</h2>
+            <p>8 tahminde gizli futbolcuyu bul. Lig, takım, mevki, yaş ve forma ipuçları renklerle gelir. Günün Futbolcusu da burada!</p>
+          </button>
+          <button type="button" class="game-card" onclick="openGame('quiz')">
+            <div class="game-card-icon">⚡</div>
+            <h2>HIZLI KİMLİK AVI</h2>
+            <p>İpuçlarından futbolcuyu, kulübünü, yaşını ya da formasını 10 saniyede bil. Seri yaptıkça kombo artar.</p>
+          </button>
+          <button type="button" class="game-card" onclick="openGame('grid')">
+            <div class="game-card-icon">🟩</div>
+            <h2>FUTBOL GRID (3x3)</h2>
+            <p>Satır ve sütun şartlarını aynı anda sağlayan 9 futbolcuyu 12 hakta tabloya yerleştir.</p>
+          </button>
+          <button type="button" class="game-card" onclick="openGame('chain')">
+            <div class="game-card-icon">🔗</div>
+            <h2>BAĞLANTI ZİNCİRİ</h2>
+            <p>Kulüp, mevki, forma no ya da yaş üzerinden her 15 saniyede yeni bir futbolcu bağla.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="menu-grup">
+        <h3 class="menu-grup-baslik">💎 Değer Oyunları <small>Piyasa değerini tahmin et</small></h3>
+        <div class="game-cards-grid">
+          <button type="button" class="game-card" onclick="openGame('value')">
+            <div class="game-card-icon">💎</div>
+            <h2>HANGİSİ DEĞERLİ?</h2>
+            <p>İki futbolcudan hangisinin piyasa değeri daha yüksek? 5 saniyede karar ver, seriyi uzat.</p>
+          </button>
+          <button type="button" class="game-card" onclick="openGame('budget')">
+            <div class="game-card-icon">💰</div>
+            <h2>BÜTÇE AVCISI</h2>
+            <p>Değerleri gizli 8 futbolcudan bütçeyi aşmadan limite en yakın 3'lü kadroyu kur.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="menu-grup">
+        <h3 class="menu-grup-baslik">⚔️ 3-2-1 Düelloları <small>Ortak futbolcuyu ilk sen bul</small></h3>
+        <div class="game-cards-grid">
+          <button type="button" class="game-card" onclick="openGame('321-tekli')">
+            <div class="game-card-icon">🤖</div>
+            <h2>3-2-1 vs BOT</h2>
+            <p>İki takımda da oynamış futbolcuyu bottan önce bul. Kolay, orta ve zor seviye.</p>
+          </button>
+          <button type="button" class="game-card" onclick="openGame('321-coklu')">
+            <div class="game-card-icon">🆚</div>
+            <h2>1v1 DÜELLO</h2>
+            <p>Oda kur, kodu arkadaşına ver. Gizli takımlarınızın ortak futbolcusunu ilk bulan kazanır. Giriş gerekir.</p>
+          </button>
+          <button type="button" class="game-card" onclick="openGame('54321')">
+            <div class="game-card-icon">🔢</div>
+            <h2>5-4-3-2-1</h2>
+            <p>Beş aşama, giderek zorlaşan eşleşmeler. Süre bitmeden olabildiğince çok futbolcu bul.</p>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div id="game-whoami" style="display:none;">
+      <div class="top-nav">
+        <button class="btn-home" onclick="goHome()">🏠 Ana Menü</button>
+        <h2 style="color:var(--accent-green);">WHO AM I?</h2>
+        <div></div>
+      </div>
+
+      <div class="main-wrapper">
+        <div class="lb-panel">
+          <h2>🏆 LİDERLİK TABLOSU</h2>
+          <div class="lb-tabs">
+            <div class="lb-tab active" id="tab-w-alltime" onclick="switchLbW('allTime')">Tüm Zamanlar</div>
+            <div class="lb-tab" id="tab-w-thismonth" onclick="switchLbW('thisMonth')">Bu Ay</div>
+          </div>
+          <div class="lb-list" id="lb-w-content">Yükleniyor...</div>
+        </div>
+
+        <div class="game-panel">
+          
+          <div id="w-lobby" class="lobby-card">
+            <h3>⚽ Oyun & Filtre Ayarları</h3>
+            <div class="mode-toggle-box">
+              <button class="btn-mode active" id="mode-w-normal" onclick="setModeW('normal')">🌐 Serbest Lig Modu</button>
+              <button class="btn-mode" id="mode-w-star" onclick="setModeW('star')">⭐ Yıldız Oyuncular (20M+)</button>
+              <button class="btn-mode" id="mode-w-daily" onclick="setModeW('daily')">📅 Günün Futbolcusu</button>
+            </div>
+            <div id="mult-badge-w" class="mult-badge">🏆 Katsayı: 1.25x</div>
+            <div class="league-chips" id="league-chips-w">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Ligler yükleniyor...</div>
+            </div>
+            <button class="btn-start-game" onclick="startWhoAmIGame()">🎮 OYUNA BAŞLA</button>
+          </div>
+
+          <div id="w-gameplay" class="gameplay-box" style="display:none;">
+            <div class="game-status-bar">
+              <span>Hak: <strong id="lives-count" style="color:var(--accent-green);">8</strong>/8</span>
+              <span>Süre: <strong id="timer">0s</strong></span>
+              <button class="btn-settings-toggle" onclick="returnToWhoAmILobby()">⚙️ Ayarlar</button>
+            </div>
+
+            <div class="search-box">
+              <input type="text" id="player-search" placeholder="Oyuncu adı girin (örn: Muslera)..." autocomplete="off">
+              <div id="autocomplete-list" class="autocomplete-items"></div>
+            </div>
+
+            <button class="btn-give-up" id="btn-give-up-w" onclick="giveUpWhoAmI()">🏳️ Futbolcuyu Göster (Pes Et)</button>
+
+            <div class="attempts-container" id="attempts"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div id="game-value" style="display:none;">
+      <div class="top-nav">
+        <button class="btn-home" onclick="goHome()">🏠 Ana Menü</button>
+        <h2 style="color:var(--accent-green);">HANGİ OYUNCU DAHA DEĞERLİ?</h2>
+        <div></div>
+      </div>
+
+      <div class="main-wrapper">
+        <div class="lb-panel">
+          <h2>🏆 LİDERLİK TABLOSU</h2>
+          <div class="lb-tabs">
+            <div class="lb-tab active" id="tab-v-alltime" onclick="switchLbV('allTime')">Tüm Zamanlar</div>
+            <div class="lb-tab" id="tab-v-thismonth" onclick="switchLbV('thisMonth')">Bu Ay</div>
+          </div>
+          <div class="lb-list" id="lb-v-content">Yükleniyor...</div>
+        </div>
+
+        <div class="game-panel">
+
+          <div id="v-lobby" class="lobby-card">
+            <h3>💎 Oyun & Filtre Ayarları</h3>
+            <div class="mode-toggle-box">
+              <button class="btn-mode active" id="mode-v-normal" onclick="setModeV('normal')">🌐 Serbest Lig Modu</button>
+              <button class="btn-mode" id="mode-v-star" onclick="setModeV('star')">⭐ Yıldız Oyuncular (20M+)</button>
+            </div>
+            <div id="mult-badge-v" class="mult-badge">🏆 Katsayı: 1.25x</div>
+            <div class="league-chips" id="league-chips-v">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Ligler yükleniyor...</div>
+            </div>
+            <button class="btn-start-game" onclick="startValueGame()">▶️ OYUNA BAŞLA</button>
+          </div>
+
+          <div id="v-gameplay" class="gameplay-box" style="display:none;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div class="value-stats-bar" style="margin-bottom:0;">
+                <div class="streak-banner">Seri: <span id="current-streak">0</span></div>
+                <div class="v-timer-banner">⏱️ <span id="v-timer-sec">5</span>s</div>
+              </div>
+              <button class="btn-settings-toggle" onclick="returnToValueLobby()">⚙️ Ayarlar</button>
+            </div>
+
+            <div class="value-arena">
+              <div class="player-card" id="card-a">
+                <h3 id="card-a-name">❓ Oyuncu A</h3>
+                <div class="team" id="card-a-team">KARTLAR GİZLİ</div>
+                <div class="mv-badge" id="card-a-mv">?</div>
+              </div>
+
+              <div class="versus-badge">VS</div>
+
+              <div class="player-card" id="card-b">
+                <h3 id="card-b-name">❓ Oyuncu B</h3>
+                <div class="team" id="card-b-team">KARTLAR GİZLİ</div>
+                <div class="mv-badge" id="card-b-mv">?</div>
+              </div>
+            </div>
+
+            <div class="value-actions" id="v-actions-box">
+              <button class="btn-val btn-higher" id="btn-higher" onclick="guessValue('higher')">Daha Değerli ⬆️</button>
+              <button class="btn-val btn-lower" id="btn-lower" onclick="guessValue('lower')">Daha Değersiz ⬇️</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 1. OYUN: FUTBOL GRID (3x3) -->
+    <div id="game-grid" style="display:none;">
+      <div class="top-nav">
+        <button class="btn-home" onclick="goHome()">🏠 Ana Menü</button>
+        <h2 style="color:var(--accent-green);">FUTBOL GRID (3x3)</h2>
+        <div></div>
+      </div>
+
+      <div class="main-wrapper">
+        <div class="lb-panel">
+          <h2>🏆 LİDERLİK TABLOSU</h2>
+          <div class="lb-tabs">
+            <div class="lb-tab active" id="tab-g-alltime" onclick="switchLbG('allTime')">Tüm Zamanlar</div>
+            <div class="lb-tab" id="tab-g-thismonth" onclick="switchLbG('thisMonth')">Bu Ay</div>
+          </div>
+          <div class="lb-list" id="lb-g-content">Yükleniyor...</div>
+        </div>
+
+        <div class="game-panel">
+          
+          <div id="g-lobby" class="lobby-card">
+            <h3>🟩 Oyun & Filtre Ayarları</h3>
+            <div class="mode-toggle-box">
+              <button class="btn-mode active" id="mode-g-normal" onclick="setModeG('normal')">🌐 Serbest Lig Modu</button>
+              <button class="btn-mode" id="mode-g-star" onclick="setModeG('star')">⭐ Yıldız Oyuncular (20M+)</button>
+            </div>
+            <div id="mult-badge-g" class="mult-badge">🏆 Katsayı: 1.25x</div>
+            <div class="league-chips" id="league-chips-g">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Ligler yükleniyor...</div>
+            </div>
+            <button class="btn-start-game" onclick="startGridGame()">🎮 TABLOYU OLUŞTUR & BAŞLA</button>
+          </div>
+
+          <div id="g-gameplay" class="gameplay-box" style="display:none;">
+            <div class="game-status-bar">
+              <span>Tamamlanan: <strong id="g-filled-count" style="color:var(--accent-green);">0</strong>/9</span>
+              <span>Hak: <strong id="g-lives-count" style="color:var(--accent-yellow);">12</strong></span>
+              <span>Süre: <strong id="g-timer">0s</strong></span>
+              <button class="btn-settings-toggle" onclick="returnToGridLobby()">⚙️ Ayarlar</button>
+            </div>
+
+            <div class="grid-board" id="grid-board"></div>
+
+            <div class="grid-feedback" id="g-feedback" style="color:var(--accent-green);">
+              Bir kutu seçin ve alttan futbolcu arayın
+            </div>
+
+            <div class="search-box">
+              <input type="text" id="grid-search" placeholder="Seçili kutu için futbolcu adı yazın..." autocomplete="off">
+              <div id="grid-autocomplete" class="autocomplete-items"></div>
+            </div>
+
+            <button class="btn-give-up" onclick="giveUpGrid()">🏳️ Oyunu Bitir (Pes Et)</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. OYUN: BÜTÇE AVCISI -->
+    <div id="game-budget" style="display:none;">
+      <div class="top-nav">
+        <button class="btn-home" onclick="goHome()">🏠 Ana Menü</button>
+        <h2 style="color:var(--accent-green);">BÜTÇE AVCISI</h2>
+        <div></div>
+      </div>
+
+      <div class="main-wrapper">
+        <div class="lb-panel">
+          <h2>🏆 LİDERLİK TABLOSU</h2>
+          <div class="lb-tabs">
+            <div class="lb-tab active" id="tab-b-alltime" onclick="switchLbB('allTime')">Tüm Zamanlar</div>
+            <div class="lb-tab" id="tab-b-thismonth" onclick="switchLbB('thisMonth')">Bu Ay</div>
+          </div>
+          <div class="lb-list" id="lb-b-content">Yükleniyor...</div>
+        </div>
+
+        <div class="game-panel">
+
+          <div id="b-lobby" class="lobby-card">
+            <h3>💰 Oyun & Filtre Ayarları</h3>
+            <div class="mode-toggle-box">
+              <button class="btn-mode active" id="mode-b-normal" onclick="setModeB('normal')">🌐 Serbest Lig Modu</button>
+              <button class="btn-mode" id="mode-b-star" onclick="setModeB('star')">⭐ Yıldız Oyuncular (20M+)</button>
+            </div>
+            <div id="mult-badge-b" class="mult-badge">🏆 Katsayı: 1.25x</div>
+            <div class="league-chips" id="league-chips-b">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Ligler yükleniyor...</div>
+            </div>
+            <button class="btn-start-game" onclick="startBudgetGame()">▶️ KADRO KURMAYA BAŞLA</button>
+          </div>
+
+          <div id="b-gameplay" class="gameplay-box" style="display:none;">
+            <div class="game-status-bar">
+              <span>Seçilen Oyuncu: <strong id="b-selected-count" style="color:var(--accent-green);">0</strong>/3</span>
+              <span>Kalan Süre: <strong id="b-timer" style="color:var(--accent-red);">30s</strong></span>
+              <button class="btn-settings-toggle" onclick="returnToBudgetLobby()">⚙️ Ayarlar</button>
+            </div>
+
+            <div class="budget-banner">
+              <div class="budget-limit-box">
+                <span>Hedef Maksimum Bütçe Limiti</span>
+                <strong id="b-limit-display">0 Mil. €</strong>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-muted); max-width:300px; text-align:right;">
+                Limiti aşmadan en yakın toplam değere ulaşacak <strong>3 futbolcuyu</strong> seç!
+              </div>
+            </div>
+
+            <div class="budget-cards-grid" id="b-cards-grid"></div>
+
+            <button class="btn-confirm-squad" id="btn-confirm-budget" onclick="confirmBudgetSquad()" disabled>
+              ✅ Kadroyu Onayla (0/3)
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. OYUN: BAĞLANTI ZİNCİRİ -->
+    <div id="game-chain" style="display:none;">
+      <div class="top-nav">
+        <button class="btn-home" onclick="goHome()">🏠 Ana Menü</button>
+        <h2 style="color:var(--accent-green);">BAĞLANTI ZİNCİRİ</h2>
+        <div></div>
+      </div>
+
+      <div class="main-wrapper">
+        <div class="lb-panel">
+          <h2>🏆 LİDERLİK TABLOSU</h2>
+          <div class="lb-tabs">
+            <div class="lb-tab active" id="tab-c-alltime" onclick="switchLbC('allTime')">Tüm Zamanlar</div>
+            <div class="lb-tab" id="tab-c-thismonth" onclick="switchLbC('thisMonth')">Bu Ay</div>
+          </div>
+          <div class="lb-list" id="lb-c-content">Yükleniyor...</div>
+        </div>
+
+        <div class="game-panel">
+
+          <div id="c-lobby" class="lobby-card">
+            <h3>🔗 Oyun & Filtre Ayarları</h3>
+            <div class="mode-toggle-box">
+              <button class="btn-mode active" id="mode-c-normal" onclick="setModeC('normal')">🌐 Serbest Lig Modu</button>
+              <button class="btn-mode" id="mode-c-star" onclick="setModeC('star')">⭐ Yıldız Oyuncular (20M+)</button>
+            </div>
+            <div id="mult-badge-c" class="mult-badge">🏆 Katsayı: 1.25x</div>
+            <div class="league-chips" id="league-chips-c">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Ligler yükleniyor...</div>
+            </div>
+            <button class="btn-start-game" onclick="startChainGame()">🔗 ZİNCİRİ BAŞLAT</button>
+          </div>
+
+          <div id="c-gameplay" class="gameplay-box" style="display:none;">
+            <div class="game-status-bar">
+              <span>Zincir: <strong id="c-chain-count" style="color:var(--accent-green);">0</strong> Halka</span>
+              <span>Süre: <strong id="c-timer" style="color:var(--accent-red);">15s</strong></span>
+              <button class="btn-settings-toggle" onclick="returnToChainLobby()">⚙️ Ayarlar</button>
+            </div>
+
+            <div class="chain-current-card">
+              <small>MEVCUT HALKA (ORTAK ÖZELLİKLE BAĞLA)</small>
+              <h3 id="c-player-name">-</h3>
+              <div class="chain-attrs-grid">
+                <div class="chain-attr-box">
+                  <span>KULÜP</span>
+                  <strong id="c-player-team">-</strong>
+                </div>
+                <div class="chain-attr-box">
+                  <span>MEVKİ</span>
+                  <strong id="c-player-pos">-</strong>
+                </div>
+                <div class="chain-attr-box">
+                  <span>FORMA NO</span>
+                  <strong id="c-player-num">-</strong>
+                </div>
+                <div class="chain-attr-box">
+                  <span>YAŞ</span>
+                  <strong id="c-player-age">-</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-feedback" id="c-feedback" style="color:var(--accent-green);">
+              Aynı kulüp, mevki, forma no veya yaştan yeni bir futbolcu yaz!
+            </div>
+
+            <div class="search-box">
+              <input type="text" id="chain-search" placeholder="Bağlantılı futbolcu adı yazın..." autocomplete="off">
+              <div id="chain-autocomplete" class="autocomplete-items"></div>
+            </div>
+
+            <button class="btn-give-up" onclick="giveUpChain()">🏳️ Zinciri Bitir (Skoru Kaydet)</button>
+
+            <div class="chain-history-box" id="c-history-list"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. OYUN: HIZLI KİMLİK AVI (QUIZ) -->
+    <div id="game-quiz" style="display:none;">
+      <div class="top-nav">
+        <button class="btn-home" onclick="goHome()">🏠 Ana Menü</button>
+        <h2 style="color:var(--accent-green);">HIZLI KİMLİK AVI</h2>
+        <div></div>
+      </div>
+
+      <div class="main-wrapper">
+        <div class="lb-panel">
+          <h2>🏆 LİDERLİK TABLOSU</h2>
+          <div class="lb-tabs">
+            <div class="lb-tab active" id="tab-q-alltime" onclick="switchLbQ('allTime')">Tüm Zamanlar</div>
+            <div class="lb-tab" id="tab-q-thismonth" onclick="switchLbQ('thisMonth')">Bu Ay</div>
+          </div>
+          <div class="lb-list" id="lb-q-content">Yükleniyor...</div>
+        </div>
+
+        <div class="game-panel">
+
+          <div id="q-lobby" class="lobby-card">
+            <h3>⚡ Oyun & Filtre Ayarları</h3>
+            <div class="mode-toggle-box">
+              <button class="btn-mode active" id="mode-q-normal" onclick="setModeQ('normal')">🌐 Serbest Lig Modu</button>
+              <button class="btn-mode" id="mode-q-star" onclick="setModeQ('star')">⭐ Yıldız Oyuncular (20M+)</button>
+            </div>
+            <div id="mult-badge-q" class="mult-badge">🏆 Katsayı: 1.25x</div>
+            <div class="league-chips" id="league-chips-q">
+              <div style="font-size:0.8rem; color:var(--text-muted);">Ligler yükleniyor...</div>
+            </div>
+            <button class="btn-start-game" onclick="startQuizGame()">⚡ MARATONU BAŞLAT</button>
+          </div>
+
+          <div id="q-gameplay" class="gameplay-box" style="display:none;">
+            <div class="game-status-bar">
+              <span>Can: <strong id="q-lives-count" style="color:var(--accent-red);">3</strong>/3</span>
+              <span>Doğru: <strong id="q-correct-count" style="color:var(--accent-green);">0</strong></span>
+              <span>Seri: <strong id="q-streak-display" style="color:#fde047;">0 🔥 (1.0x)</strong></span>
+              <span>Puan: <strong id="q-raw-score" style="color:var(--accent-yellow);">0</strong></span>
+              <span>⏱️ <strong id="q-timer" style="color:var(--accent-red);">10s</strong></span>
+              <button class="btn-settings-toggle" onclick="returnToQuizLobby()">⚙️ Ayarlar</button>
+            </div>
+
+            <div class="quiz-card">
+              <div class="quiz-top-badges">
+                <span class="quiz-type-badge" id="q-type-badge">KİMLİK SORGUSU</span>
+                <span class="quiz-combo-badge" id="q-combo-badge">Combo: 1.0x</span>
+              </div>
+              <div class="quiz-prompt" id="q-prompt-text">Soru yükleniyor...</div>
+              <div class="quiz-clues-row" id="q-clues-row"></div>
+            </div>
+
+            <div class="quiz-options-grid" id="q-options-grid"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GİRİŞ / KAYIT MODALI -->
+  <div id="auth-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="auth-modal-title">GİRİŞ YAP</h2>
+
+      <div id="student-info-banner" class="student-info-box">
+        💡 <strong>Okulumuz Öğrencilerinin Dikkatine:</strong><br>
+        • <strong>Kullanıcı Adı:</strong> <code>isim_soyisim</code> (Örn: <code>ahmet_yilmaz</code>)<br>
+        • <strong>Şifre:</strong> Okul Numaranız (Örn: <code>101</code>)
+      </div>
+
+      <input type="text" id="auth-username" placeholder="Kullanıcı Adı..." autocomplete="username" autocapitalize="off" spellcheck="false">
+      <br>
+      <input type="password" id="auth-password" placeholder="Şifre..." autocomplete="current-password">
+      <br>
+      <input type="password" id="auth-password-repeat" placeholder="Şifre Tekrar..." style="display:none;">
+      <br>
+      <div id="auth-msg" style="font-size:0.82rem; color:var(--accent-red); margin: 4px 0;"></div>
+      <button class="btn" id="auth-submit-btn" onclick="submitAuth()">Giriş Yap</button>
+      <div id="auth-switch" class="auth-switch"></div>
+      <button class="btn btn-secondary" onclick="closeAuthModal()">Kapat</button>
+    </div>
+  </div>
+
+  <!-- SONUÇ MODALI -->
+  <div id="result-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="modal-title">SONUÇ</h2>
+      <p id="modal-desc" style="margin-bottom:15px; color:var(--text-muted); line-height:1.45;"></p>
+
+      <div id="restart-btn-container" style="margin-top:15px;">
+        <button class="btn" onclick="restartCurrentGame()">Yeniden Oyna</button>
+        <button class="btn btn-secondary" onclick="closeResultAndHome()">Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+
+<div id="oyun-321" hidden>
+  <main class="container">
+
+    <!-- 2. ANA LOBİ EKRANI -->
+    <section id="lobbyScreen" class="screen active">
+      <div class="u321-ust"><button class="btn btn-secondary btn-sm" onclick="Arena.menuyeDon()">🏠 Ana Menü</button><strong>⚔️ 3-2-1 &amp; 5-4-3-2-1</strong><span></span></div>
+      <div id="dbStatusCard" class="card" style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div id="dbSpinner" class="loader-spinner"></div>
+          <span id="dbStatusText" style="font-size: 0.88rem; color: var(--muted);">Efsaneler, oyuncular ve güncel kadrolar yükleniyor...</span>
+        </div>
+        <span id="dbCountBadge" class="pill" style="cursor: default;">0 Oyuncu</span>
+      </div>
+
+      <!-- Oyun Modu Seçimi -->
+      <div class="card">
+        <div class="card-title">
+          <span>1. Oyun Modu Seç</span>
+          <span style="font-size: 0.8rem; color: var(--muted);">3-2-1 &amp; 5-4-3-2-1</span>
+        </div>
+        <div class="grid-3">
+          <div class="mode-card selected" data-mode="tekli" onclick="selectMode('tekli', this)">
+            <h3>🤖 3-2-1 <span class="mode-badge">Tekli vs Bot</span></h3>
+            <p>Sen ve Bot birer takım seçer; 3-2-1'de ortak futbolcuyu Bot'tan önce bulmaya çalışırsın.</p>
+          </div>
+          <div class="mode-card" data-mode="coklu" onclick="selectMode('coklu', this)">
+            <h3>⚔️ 3-2-1 <span class="mode-badge">Çoklu 1v1</span></h3>
+            <p>İki gerçek oyuncu gizli birer takım seçer; ortak futbolcuyu ilk bulan kazanır.</p>
+          </div>
+          <div class="mode-card" data-mode="54321" onclick="selectMode('54321', this)">
+            <h3>🎯 5-4-3-2-1 <span class="mode-badge">Tekli</span></h3>
+            <p>Büyük kulüplerde sırasıyla 5, 4, 3, 2 ve 1 aynı uyruklu oyuncuyu 75'er saniyede bul.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zorluk, Eşleşme Modu ve Takım Havuzu -->
+      <div class="card" id="singleSettingsCard">
+        <div class="card-title">
+          <span>2. Oyun Ayarları</span>
+        </div>
+
+        <div class="input-group">
+          <label id="difficultyGroupLabel">Bot Zorluk Seviyesi</label>
+          <div class="pill-row" id="difficultyPills">
+            <button class="pill active" data-val="Kolay" onclick="selectPill('difficulty', 'Kolay', this)">Kolay Bot</button>
+            <button class="pill" data-val="Orta" onclick="selectPill('difficulty', 'Orta', this)">Orta Bot</button>
+            <button class="pill" data-val="Zor" onclick="selectPill('difficulty', 'Zor', this)">Zor Bot</button>
+          </div>
+        </div>
+
+        <div class="input-group" id="pairTypeGroup">
+          <label>3-2-1 Eşleşme Modu</label>
+          <div class="pill-row" id="pairTypePills">
+            <button class="pill active" data-val="club_club" onclick="selectPill('pairType', 'club_club', this)">🏟️ Kulüp + Kulüp</button>
+            <button class="pill" data-val="club_nation" onclick="selectPill('pairType', 'club_nation', this)">🌍 Kulüp + Milli Takım</button>
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-bottom: 0;">
+          <label>Takım Havuzu</label>
+          <div class="pill-row" id="leaguePills">
+            <button class="pill active" data-val="ALL" onclick="selectPill('league', 'ALL', this)">Tüm Ligler (Avrupa Devleri + Süper Lig)</button>
+            <button class="pill" data-val="AVRUPA" onclick="selectPill('league', 'AVRUPA', this)">Avrupa Devleri (Top 50)</button>
+            <button class="pill" data-val="SUPER_LIG" onclick="selectPill('league', 'SUPER_LIG', this)">Süper Lig (12 Büyük Kulüp)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1v1 Oda Ayarları -->
+      <div class="card" id="multiSettingsCard" style="display: none;">
+        <div class="card-title">
+          <span>2. Çoklu Oyuncu Odası (3-2-1 1v1 Düello)</span>
+        </div>
+
+        <div class="input-group">
+          <label>Maç Round Sayısı</label>
+          <div class="pill-row" id="multiRoundPills">
+            <button class="pill" data-val="5" onclick="selectMultiRounds(5, this)">5 Round</button>
+            <button class="pill active" data-val="7" onclick="selectMultiRounds(7, this)">7 Round (Önerilen)</button>
+            <button class="pill" data-val="10" onclick="selectMultiRounds(10, this)">10 Round</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+          Oda kurduktan sonra 2. oyuncu odaya katıldığında her iki oyuncu da kendi gizli takımını seçer; 3-2-1 sayımının ardından iki takım aynı anda açılır.
+        </p>
+        <div class="grid-2">
+          <div>
+            <label style="display:block; margin-bottom:6px;">Yeni Oda Kur</label>
+            <button class="btn btn-accent" style="width: 100%;" onclick="createRoom()">+ Oda Oluştur</button>
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:6px;">Oda Kodu ile Katıl</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="joinRoomCodeInput" placeholder="Örn: PHI5U" maxlength="6" style="text-transform: uppercase;" />
+              <button class="btn" onclick="joinRoom()">Katıl</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <button id="startGameBtn" class="btn btn-accent" style="padding: 15px; font-size: 1.05rem;" onclick="startSelectedGame()">
+          ⚽ Oyunu Başlat
+        </button>
+        <button class="btn btn-secondary" style="padding: 15px; font-size: 1.05rem;" onclick="openLeaderboard()">
+          🏆 Liderlik Tablosu
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 1v1 BEKLEME & GİZLİ TAKIM SEÇİMİ ODASI -->
+    <section id="roomLobbyScreen" class="screen">
+      <div class="card" style="max-width: 540px; margin: auto; width: 100%; text-align: center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="pill" id="roomRoundBadge">Round 1 / 7</span>
+          <span class="pill" id="roomStateBadge" style="color: var(--gold);">Bekliyor</span>
+        </div>
+        <h2 style="margin-bottom: 6px;">3-2-1 Çoklu Oyuncu Düellosu</h2>
+        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">Oda kodunu rakibinle paylaş:</p>
+        <div id="displayRoomCode" style="font-size: 2rem; font-weight: 900; letter-spacing: 4px; background: var(--panel-2); border: 2px dashed var(--primary); padding: 12px; border-radius: 14px; margin-bottom: 16px; color: var(--gold);">
+          -----
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px; text-align: left;">
+          <div class="mode-card">
+            <span style="font-size: 0.75rem; color: var(--muted);">1. Oyuncu (Kurucu)</span>
+            <strong id="roomHostName">-</strong>
+            <span id="roomHostStatus" style="font-size: 0.8rem; color: var(--warning);">Takım seçiyor...</span>
+          </div>
+          <div class="mode-card">
+            <span style="font-size: 0.75rem; color: var(--muted);">2. Oyuncu (Rakip)</span>
+            <strong id="roomGuestName">Bekleniyor...</strong>
+            <span id="roomGuestStatus" style="font-size: 0.8rem; color: var(--muted);">Bağlantı bekleniyor</span>
+          </div>
+        </div>
+
+        <div id="secretTeamPicker" style="display: none; text-align: left; background: var(--panel-2); border: 1px solid var(--border); padding: 14px; border-radius: 14px; margin-bottom: 14px; position: relative;">
+          <label for="secretTeamInput">Gizli Takımını Seç (En az 2 harf yaz — Rakip göremez)</label>
+          <div style="display: flex; gap: 8px; margin-top: 6px;">
+            <input type="text" id="secretTeamInput" placeholder="Örn: Gal, Rea, Int, Ars..." autocomplete="off" />
+            <button class="btn btn-accent" id="roomReadyBtn" onclick="confirmSecretTeam()">Hazır!</button>
+          </div>
+          <div id="clubAutocompleteList" class="autocomplete-list drop-down"></div>
+        </div>
+
+        <button class="btn btn-danger" style="width: 100%;" onclick="leaveRoom()">🏁 Oyunu Bitir</button>
+      </div>
+    </section>
+
+    <!-- 4. OYUN ALANI -->
+    <section id="gameScreen" class="screen">
+      <div class="game-header">
+        <button class="btn btn-danger btn-sm" id="endGameTopBtn" onclick="handleEndGameButtonClick()">🏁 Oyunu Bitir</button>
+        <div class="stat-group">
+          <div class="stat-box">
+            <span class="stat-label" id="timerLabel">Süre</span>
+            <span class="stat-val" id="gameTimer">30</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" id="scoreLabel">Sen</span>
+            <span class="stat-val" id="gameScore" style="color: var(--accent);">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label" id="thirdStatLabel">Round</span>
+            <span class="stat-val" id="gameCombo" style="color: var(--warning);">1/3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-bar-wrap">
+        <div id="timerBar" class="timer-bar"></div>
+      </div>
+
+      <!-- 1v1 & Bot Canlı Skor Barı -->
+      <div id="duelLiveBanner" class="duel-banner" style="display: none;">
+        <div><strong id="duelSideALabel">Sen:</strong> <span id="duelHostInfo">0 Puan</span></div>
+        <div class="pill" id="duelRoundInfo">Round 1 / 3</div>
+        <div><strong id="duelSideBLabel">Bot:</strong> <span id="duelGuestInfo">0 Puan</span></div>
+      </div>
+
+      <!-- MOD A: 3-2-1 TEKLİ TAKIM SEÇİM EKRANI -->
+      <div id="singleTeamPickCard" class="arena-card" style="display: none;">
+        <span class="pill" style="color: var(--gold);" id="singlePickBadge">Round 1 / 3 • Kulüp + Kulüp</span>
+        <h2 style="text-align: center; font-size: 1.3rem;" id="singlePickTitle">Kendi Takımını Seç</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; text-align: center; max-width: 480px;" id="singlePickDesc">
+          Bir kulüp adı yaz (en az 2 harf). Sen seçtiğinde Bot da kendi kulübünü aynı anda açacak ve ortak futbolcuyu bulma yarışı başlayacak!
+        </p>
+        <div class="team-select-box">
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="singleUserTeamInput" placeholder="Örn: Galatasaray, Arsenal, Real Madrid..." autocomplete="off" />
+            <button class="btn btn-accent" onclick="confirmSingleUserTeam()">3-2-1 Aç!</button>
+          </div>
+          <div id="singleTeamAutocompleteList" class="autocomplete-list drop-down"></div>
+        </div>
+      </div>
+
+      <!-- MOD A & B: 3-2-1 ORTAK OYUNCU KARTLARI -->
+      <div id="commonPlayerContainer" class="arena-card" style="display: none;">
+        <p style="color: var(--muted); font-size: 0.95rem; text-align: center;" id="commonPromptText">
+          Aşağıdaki iki kriteri birden sağlayan futbolcuyu yaz:
+        </p>
+        <div class="versus-cards">
+          <div class="club-card">
+            <small id="commonLabelA">Senin Seçimin</small>
+            <span id="commonClubA">Galatasaray</span>
+          </div>
+          <div class="vs-badge">3-2-1</div>
+          <div class="club-card ai-card">
+            <small id="commonLabelB">Orta Bot Seçimi</small>
+            <span id="commonClubB">Inter</span>
+          </div>
+        </div>
+
+        <div id="botThinkingStatus" class="bot-thinking-pill" style="display: none;">
+          <span class="pulse-dot"></span>
+          <span id="botThinkingText">Orta Bot ortak futbolcu arıyor...</span>
+        </div>
+
+        <div id="duelRoundResultBox" class="card" style="display: none; text-align: center; width: 100%; max-width: 540px; background: var(--panel-2);">
+          <h3 id="duelRoundResultTitle" style="margin-bottom: 6px;">Round Bitti</h3>
+          <p id="duelRoundResultDesc" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; line-height: 1.45;"></p>
+          <button class="btn btn-accent" id="nextDuelRoundBtn" onclick="handleNextRoundClick()">Sonraki Round</button>
+        </div>
+      </div>
+
+      <!-- MOD C: 5-4-3-2-1 SIRALI AŞAMA ALANI -->
+      <div id="sequential54321Container" class="arena-card" style="display: none;">
+        <div class="stepper-row" id="stepper54321"></div>
+
+        <div class="stage-hero">
+          <div style="font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px;" id="stageSubtitle">
+            Aşama 1 / 5 • 30 Saniye
+          </div>
+          <div class="stage-club" id="stageClubName">Arsenal</div>
+          <div class="stage-requirement" id="stageRequirementText">5 İtalyan Futbolcu Bul</div>
+        </div>
+
+        <div class="stage-slots-grid" id="stageSlotsGrid"></div>
+      </div>
+
+      <!-- OYUN SONU ÖZET PANELİ -->
+      <div id="summaryPanel" class="summary-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong id="summaryTitle" style="color: var(--warning); font-size: 1.08rem;">🏁 Oyun Bitti</strong>
+          <span id="summaryScoreBadge" class="pill" style="color: var(--accent);">Skor: 0</span>
+        </div>
+        <div id="summaryBody" class="summary-list"></div>
+        <div class="grid-2">
+          <button class="btn btn-accent" onclick="startSelectedGame()">🔄 Yeni Oyun</button>
+          <button class="btn btn-secondary" onclick="returnToMainMenu()">🏠 Ana Menüye Dön</button>
+        </div>
+      </div>
+
+      <!-- TAHMİN GİRİŞ KUTUSU -->
+      <div class="guess-box" id="guessBoxContainer" style="display: none;">
+        <div id="autocompleteList" class="autocomplete-list"></div>
+        <div class="guess-actions">
+          <input type="text" id="playerGuessInput" placeholder="Futbolcu adını yaz (örn: Odegaard, Salah, Hagi)..." autocomplete="off" />
+          <button class="btn btn-accent" id="submitGuessBtn" onclick="submitCurrentGuess()">Tahmin Et</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LİDERLİK TABLOSU EKRANI -->
+    <section id="leaderboardScreen" class="screen">
+      <div class="card">
+        <div class="card-title">
+          <span>🏆 Liderlik Tablosu</span>
+          <button class="btn btn-secondary btn-sm" onclick="switchScreen('lobbyScreen')">Lobiye Dön</button>
+        </div>
+        <div class="pill-row" style="margin-bottom: 14px;">
+          <button class="pill active" onclick="selectLeaderboardTab('tekliBuAy', this)">3-2-1 Tekli Bu Ay</button>
+          <button class="pill" onclick="selectLeaderboardTab('tekliTum', this)">3-2-1 Tekli Tüm Zamanlar</button>
+          <button class="pill" onclick="selectLeaderboardTab('g54321BuAy', this)">5-4-3-2-1 Bu Ay</button>
+          <button class="pill" onclick="selectLeaderboardTab('g54321Tum', this)">5-4-3-2-1 Tüm Zamanlar</button>
+          <button class="pill" onclick="selectLeaderboardTab('cokluBuAy', this)">3-2-1 1v1 Bu Ay</button>
+          <button class="pill" onclick="selectLeaderboardTab('cokluTum', this)">3-2-1 1v1 Tüm Zamanlar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Oyuncu</th>
+                <th>Skor</th>
+                <th id="lbExtraHeader">Zorluk</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody">
+              <tr><td colspan="4" style="text-align:center; color: var(--muted);">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3-2-1 GERİ SAYIM KATMANI -->
+  <div id="countdownOverlay" class="countdown-overlay">
+    <div style="color: var(--muted); font-weight: 700; letter-spacing: 1.5px;" id="countdownLabel">3-2-1</div>
+    <div class="countdown-num" id="countdownNum">3</div>
+  </div>
+
+  <div id="toast" class="toast u321-toast"></div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ortak/arena.js"></script>
+  <script src="js/kabuk.js"></script>
+  <script src="js/oyunlar/futbol4.js"></script>
+  <script src="js/oyunlar/whoami.js"></script>
+</body>
+</html>
